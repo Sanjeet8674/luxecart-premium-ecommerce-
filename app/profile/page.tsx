@@ -132,7 +132,7 @@ export default async function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Full Name</label>
-                  <p className="text-lg font-medium text-slate-900 dark:text-white">{user.name || user.email.split("@")[0]}</p>
+                  <p className="text-lg font-medium text-slate-900 dark:text-white">{(user as any).name || (user.email as string).split("@")[0]}</p>
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Email Address</label>

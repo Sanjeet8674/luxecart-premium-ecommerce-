@@ -45,7 +45,7 @@ export default function CheckoutPage() {
     );
   }
 
-  if (items.length === 0 && step !== "success") {
+  if (items.length === 0) {
     return (
       <div className="bg-slate-50 dark:bg-slate-950 min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
         <div className="w-24 h-24 bg-slate-200 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6">

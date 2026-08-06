@@ -384,7 +384,9 @@ export function Navbar() {
                             href={child.href}
                             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
                           >
-                            <span>{child.icon}</span>
+                            <span className="w-4 h-4 flex items-center justify-center">
+                              {child.icon && <child.icon className="w-4 h-4" />}
+                            </span>
                             {child.label}
                           </Link>
                         ))}
