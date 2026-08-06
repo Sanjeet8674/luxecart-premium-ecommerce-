@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const token = signToken({ userId: user.id, email: user.email, role: user.role });
+    const token = signToken({ userId: user.id, email: user.email, role: user.role as "ADMIN" | "USER" });
 
     const response = NextResponse.json(
       { 
