@@ -25,6 +25,7 @@ export async function POST(req: NextRequest) {
     const { name, email, password, phone } = parsed.data;
 
     let user;
+    let otp: string | undefined;
     try {
       const existing = await prisma.user.findUnique({ where: { email } });
       if (existing) {
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
       }
 
       const hashedPassword = await bcrypt.hash(password, 12);
-      const otp = generateOTP();
+      otp = generateOTP();
       const otpExpiry = getOTPExpiry(10);
 
       user = await prisma.user.create({
@@ -48,13 +49,16 @@ export async function POST(req: NextRequest) {
     } catch (dbError) {
       console.warn("Database not connected, falling back to mock registration.");
       user = { id: "mock_id_" + Date.now(), email, name };
+      otp = "123456"; // Mock OTP for fallback
     }
 
     // Send OTP email (best-effort)
-    try {
-      await sendOTPEmail(email, name, otp);
-    } catch {
-      console.error("Failed to send OTP email");
+    if (otp) {
+      try {
+        await sendOTPEmail(email, name, otp);
+      } catch {
+        console.error("Failed to send OTP email");
+      }
     }
 
     return NextResponse.json(
